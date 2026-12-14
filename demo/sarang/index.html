@@ -940,7 +940,7 @@ a.lnk{color:#1C7FC2;text-decoration:underline;word-break:break-all}
       <input id="aUser" placeholder="Username" autocapitalize="off" autocomplete="username" value="demo">
       <input id="aName" class="reg hidden" placeholder="Panggilan (Papah, Mamah, Adek…)">
       <div class="reg hidden"><div class="pick-lbl">Pilih avatar kamu:</div><div class="avpick" id="avpick"></div></div>
-      <input id="aPass" type="password" placeholder="Password" autocomplete="current-password" value="demo123">
+      <input id="aPass" type="text" data-klpw="0" placeholder="Password" autocomplete="off" value="">
       <input id="aCode" class="reg hidden" placeholder="Kode rahasia keluarga 🔑">
       <div class="err" id="aErr"></div>
       <button class="btn" id="aBtn">Masuk</button>
@@ -951,8 +951,8 @@ a.lnk{color:#1C7FC2;text-decoration:underline;word-break:break-all}
       <div class="hint" style="margin:0 0 8px;text-align:center">Minta <b>kode reset 6 angka</b> ke admin keluarga (Papah), lalu buat password baru.</div>
       <input id="rUser" placeholder="Username" autocapitalize="off" autocomplete="username">
       <input id="rCode" placeholder="Kode reset (6 angka)" inputmode="numeric" maxlength="6">
-      <input id="rPass" type="password" placeholder="Password baru" autocomplete="new-password">
-      <input id="rPass2" type="password" placeholder="Ulangi password baru" autocomplete="new-password">
+      <input id="rPass" type="text" data-klpw="0" placeholder="Password baru" autocomplete="off">
+      <input id="rPass2" type="text" data-klpw="0" placeholder="Ulangi password baru" autocomplete="off">
       <div class="err" id="rErr"></div>
       <button class="btn" id="rBtn">Ganti password 🔑</button>
       <button class="link" id="rBack">‹ Kembali ke Masuk</button>
@@ -3751,8 +3751,8 @@ $('#rBtn').onclick = async () => {
 };
 
 // ---------- 🔑 GANTI PASSWORD (saat masih login) ----------
-$('#btnPw').onclick = () => modal('🔑 Ganti password', `<input id="pwOld" type="password" placeholder="Password lama" autocomplete="current-password" style="width:100%;margin-bottom:8px">
-  <input id="pwNew" type="password" placeholder="Password baru (min. 6)" autocomplete="new-password" style="width:100%;margin-bottom:8px"><input id="pwNew2" type="password" placeholder="Ulangi password baru" autocomplete="new-password" style="width:100%">
+$('#btnPw').onclick = () => modal('🔑 Ganti password', `<input id="pwOld" type="text" data-klpw="0" placeholder="Password lama" autocomplete="off" style="width:100%;margin-bottom:8px">
+  <input id="pwNew" type="text" data-klpw="0" placeholder="Password baru (min. 6)" autocomplete="off" style="width:100%;margin-bottom:8px"><input id="pwNew2" type="text" data-klpw="0" placeholder="Ulangi password baru" autocomplete="off" style="width:100%">
   <div class="hint" style="margin-top:8px">Semua pesan lama tetap bisa dibuka. HP lain yang memakai akun ini akan diminta masuk lagi.</div>`, async () => {
   const old = $('#pwOld').value, nw = $('#pwNew').value;
   if (nw.length < 6) throw new Error('Password baru minimal 6 karakter');

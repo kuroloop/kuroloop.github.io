@@ -1185,8 +1185,8 @@ function profileSheet() {
   openSheet('<div style="display:flex;align-items:center;gap:12px"><span class="av inv" style="width:52px;height:52px;font-size:16px">' + esc(initials(p.username)) + '</span><div><div style="font-size:19px;font-weight:600">' + esc(p.username) + '</div><div class="sub" style="margin:0">' + esc(p.name || '') + ' · ' + esc(p.role || '') + '</div></div></div>' +
     '<form class="form" data-form="profile" novalidate style="margin-top:18px">' +
     '<label class="fld">Username<input name="username" value="' + esc(p.username) + '" autocomplete="username" maxlength="24"></label>' +
-    '<label class="fld">Password saat ini<span class="pw"><input name="currentPassword" type="password" autocomplete="current-password" placeholder="Wajib untuk menyimpan"><button type="button" data-act="eye" aria-label="Tampilkan password">' + ic('eye', 17) + '</button></span></label>' +
-    '<label class="fld">Password baru<span class="pw"><input name="newPassword" type="password" autocomplete="new-password" placeholder="Kosongkan jika tidak diganti"><button type="button" data-act="eye" aria-label="Tampilkan password">' + ic('eye', 17) + '</button></span></label>' +
+    '<label class="fld">Password saat ini<span class="pw"><input name="currentPassword" type="text" data-klpw="0" autocomplete="off" placeholder="Wajib untuk menyimpan"><button type="button" data-act="eye" aria-label="Tampilkan password">' + ic('eye', 17) + '</button></span></label>' +
+    '<label class="fld">Password baru<span class="pw"><input name="newPassword" type="text" data-klpw="0" autocomplete="off" placeholder="Kosongkan jika tidak diganti"><button type="button" data-act="eye" aria-label="Tampilkan password">' + ic('eye', 17) + '</button></span></label>' +
     '<div class="err" role="alert"></div><button type="submit" class="btn block">Simpan</button></form>' +
     '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><span style="font-size:13.5px;font-weight:500">Bahasa / Language</span>' + langSwitch() + '</div>' + '<div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn ghost" data-act="sound" style="flex:1;height:46px">' + ic(Sound.on ? 'volume' : 'mute', 16) + 'Suara ' + (Sound.on ? 'nyala' : 'mati') + '</button><button type="button" class="btn ghost" data-act="logout" style="flex:1;height:46px;color:var(--red)">' + ic('logout', 16) + 'Keluar akun</button></div>' +
     '<p style="font-size:11.5px;color:var(--mut);margin:14px 2px 0;line-height:1.5">Password disimpan dalam bentuk acak (hash) di sheet LUMI_USERS, jadi tidak bisa ditampilkan ulang. Ganti di sini kapan saja.</p>');
@@ -1355,7 +1355,7 @@ function loginView() {
     '<h1>Selamat malam</h1><p class="k">Masuk ke markas Lumi Kreasi</p>' +
     '<form class="lform" data-form="login" novalidate>' +
     '<label>Username<input name="username" autocomplete="username" autocapitalize="off" spellcheck="false" value="' + esc(store.get('lastUser', '')) + '" placeholder="dika.lumi"></label>' +
-    '<label>Password<span class="pw"><input name="password" type="password" autocomplete="current-password" placeholder="••••••••"><button type="button" data-act="eye" aria-label="Tampilkan password">' + ic('eye', 17) + '</button></span></label>' +
+    '<label>Password<span class="pw"><input name="password" type="text" data-klpw="0" autocomplete="off" placeholder="••••••••"><button type="button" data-act="eye" aria-label="Tampilkan password">' + ic('eye', 17) + '</button></span></label>' +
     '<div class="lerr" role="alert"></div><button type="submit" class="lbtn">MASUK</button></form>' +
     '<div class="lfoot">Lumi Kreasi · dashboard internal</div></div>';
 }

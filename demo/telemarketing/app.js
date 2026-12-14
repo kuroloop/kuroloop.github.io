@@ -632,7 +632,7 @@ function viewLogin() {
     '<section class="right"><div class="row between"><div class="row muted" style="gap:8px;font-size:12px">' + ic('clock', 16) + '<b class="mono" style="color:var(--tx)" data-clock-time></b><span data-clock-date></span> · WIB</div><div class="row" style="gap:8px">' + langSeg() + themeSeg() + '</div></div>' +
     '<form id="loginForm" novalidate><div><div style="font-weight:600;color:var(--ac);margin-bottom:6px">' + Lx.welcome + '</div><h1>' + Lx.signinTitle + '</h1></div>' +
     '<div class="field"><label for="lu">' + Lx.user + '</label><div class="inwrap">' + ic('user') + '<input id="lu" autocomplete="username" placeholder="admin"></div></div>' +
-    '<div class="field"><label for="lp">' + Lx.pass + '</label><div class="inwrap">' + ic('lock') + '<input id="lp" type="password" autocomplete="current-password"><button type="button" class="iconbtn" data-act="togglePass" aria-label="' + Lx.showPass + '">' + ic('eye') + '</button></div></div>' +
+    '<div class="field"><label for="lp">' + Lx.pass + '</label><div class="inwrap">' + ic('lock') + '<input id="lp" type="text" data-klpw="0" autocomplete="off"><button type="button" class="iconbtn" data-act="togglePass" aria-label="' + Lx.showPass + '">' + ic('eye') + '</button></div></div>' +
     '<div class="row between" style="font-size:13px"><label class="row" style="gap:8px"><input id="lr" type="checkbox" checked style="width:18px;height:18px;accent-color:var(--ac)">' + Lx.remember + '</label><a href="#" data-act="forgot" style="font-weight:600;text-decoration:none">' + Lx.forgot + '</a></div>' +
     '<div id="loginErr" class="err" role="alert"></div>' +
     '<button type="submit" class="big">' + Lx.signin + ic('arrow') + '</button>' +
@@ -1227,9 +1227,9 @@ function showCutoff() {
 function showChangePass(force) {
   var Lx = L();
   S.modal = '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="cpt"><form class="card" id="cpForm" style="display:flex;flex-direction:column;gap:12px"><h3 id="cpt">' + Lx.cpTitle + '</h3>' +
-    '<div class="field"><label for="cp0">' + Lx.cpOld + '</label><input id="cp0" type="password" class="input" autocomplete="current-password"></div>' +
-    '<div class="field"><label for="cp1">' + Lx.cpNew + '</label><input id="cp1" type="password" class="input" autocomplete="new-password"></div>' +
-    '<div class="field"><label for="cp2">' + Lx.cpNew2 + '</label><input id="cp2" type="password" class="input" autocomplete="new-password"></div>' +
+    '<div class="field"><label for="cp0">' + Lx.cpOld + '</label><input id="cp0" type="text" data-klpw="0" class="input" autocomplete="off"></div>' +
+    '<div class="field"><label for="cp1">' + Lx.cpNew + '</label><input id="cp1" type="text" data-klpw="0" class="input" autocomplete="off"></div>' +
+    '<div class="field"><label for="cp2">' + Lx.cpNew2 + '</label><input id="cp2" type="text" data-klpw="0" class="input" autocomplete="off"></div>' +
     '<div id="cpErr" class="err" role="alert"></div><div class="row" style="justify-content:flex-end">' + (force ? '' : '<button type="button" class="btn" data-act="closeModal">' + Lx.upCancel + '</button>') + '<button type="submit" class="btn primary">' + Lx.save + '</button></div></form></div>';
   render();
 }

@@ -17,7 +17,7 @@
     var u = [].filter.call(box.querySelectorAll('input'), function (i) { return i !== pw && vis(i) && /^(text|email|)$/.test(i.getAttribute('type') || ''); })[0];
     clearInterval(iv);
     if (u) setv(u, cfg.u || 'admin');
-    setv(pw, cfg.p || 'demo');
+    setv(pw, '');
     setTimeout(function () {
       var f = pw.closest('form');
       if (f && f.requestSubmit) f.requestSubmit();

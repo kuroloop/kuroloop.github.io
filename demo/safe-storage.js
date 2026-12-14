@@ -19,12 +19,12 @@
 })();
 /* Form di demo selalu diproses lewat skrip; jangan sampai halaman dimuat ulang. */
 document.addEventListener('submit', function (e) { e.preventDefault(); });
-/* Kolom password di demo dibuat bukan "password" sungguhan (tetap tampil bertitik),
+/* Kolom password di demo dibuat bukan "password" sungguhan (teks biasa; demo tidak butuh password),
    supaya browser tidak menawarkan simpan sandi atau memberi peringatan sandi bocor
    untuk sandi demo. */
 (function () {
   var d = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'type');
-  function mask(el, on) { el.style.setProperty('-webkit-text-security', on ? 'disc' : 'none'); el.setAttribute('data-klpw', on ? '1' : '0'); }
+  function mask(el, on) { el.setAttribute('data-klpw', on ? '1' : '0'); }
   function conv(el) {
     if (el.__kl) { d.set.call(el, 'text'); mask(el, true); return; }
     el.__kl = 1;

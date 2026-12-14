@@ -12,7 +12,7 @@
     if (++n > 120) return clearInterval(iv);
     if (cfg.pre && !pre) { var p = document.querySelector(cfg.pre); if (vis(p)) { p.click(); pre = true; } return; }
     if (cfg.btn) { var b = document.querySelector(cfg.btn); if (vis(b)) { clearInterval(iv); setTimeout(function () { b.click(); }, 200); } return; }
-    var pw = [].filter.call(document.querySelectorAll('input[type=password]'), vis)[0]; if (!pw) return;
+    var pw = [].filter.call(document.querySelectorAll('input[type=password],input[data-klpw]'), vis)[0]; if (!pw) return;
     var box = pw.closest('form') || pw.parentElement.parentElement.parentElement;
     var u = [].filter.call(box.querySelectorAll('input'), function (i) { return i !== pw && vis(i) && /^(text|email|)$/.test(i.getAttribute('type') || ''); })[0];
     clearInterval(iv);

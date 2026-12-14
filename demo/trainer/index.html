@@ -804,12 +804,12 @@ code{background:var(--fill);padding:1px 6px;border-radius:6px;font-size:12.5px}
   <form class="login-card" id="loginForm" autocomplete="on">
     <img class="lg" id="loginLogo" alt="Kuro Loop">
     <h2 data-i18n="login.title"></h2>
-        <div class="lf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg><input id="lgUser" name="username" autocomplete="username" required data-i18n-ph="login.user"></div>
-    <div class="lf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input id="lgPass" name="password" type="password" autocomplete="current-password" required data-i18n-ph="login.pass"><button type="button" class="eye" id="lgEye" aria-label="Show password"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        <div class="lf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg><input id="lgUser" name="username" autocomplete="username" placeholder="admin" data-i18n-ph="login.user"></div>
+    <div class="lf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input id="lgPass" name="password" type="password" autocomplete="current-password" data-i18n-ph="login.pass"><button type="button" class="eye" id="lgEye" aria-label="Show password"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <div class="login-row"><label><input type="checkbox" id="lgRemember" checked><span data-i18n="login.remember"></span></label></div>
     <button class="login-btn" id="lgBtn" type="submit"><span data-i18n="login.btn"></span></button>
     <div class="login-err" id="lgErr"></div>
-    <div class="login-foot">Kuro Loop · Trainer<br><small>Demo: admin / admin · data dummy</small></div>
+    <div class="login-foot">Kuro Loop · Trainer<br><small>Demo: admin, password boleh kosong · data dummy</small></div>
   </form>
 </div>
 
@@ -3216,15 +3216,15 @@ function hideLogin(){ $('#login').classList.remove('show'); $('#app').style.visi
 async function doLogin(username, password){
   if (window.__DATA__){
     const mock = { admin:{pw:'admin', role:'ADMIN', name:'Admin Demo'}, viewer:{pw:'viewer', role:'VIEWER', name:'Viewer Trainer'} }[username.toLowerCase()];
-    if (!mock || mock.pw !== password) return { ok:false, error:'login' };
+    if (!mock) return { ok:false, error:'login' };
     return { ok:true, token:'demo-'+Date.now(), user:{ username, name:mock.name, role:mock.role }, expiresIn:21600 };
   }
   return await api('login', { username, password });
 }
 $('#loginForm').onsubmit = async e => {
   e.preventDefault();
-  const u = $('#lgUser').value.trim(), pw = $('#lgPass').value;
-  if (!u || !pw) return;
+  const u = $('#lgUser').value.trim() || 'admin', pw = $('#lgPass').value;
+  if (!u) return;
   $('#lgBtn').disabled = true; $('#lgBtn').innerHTML = `<span class="spin"></span>`; $('#lgErr').textContent = '';
   try {
     const j = await doLogin(u, pw);

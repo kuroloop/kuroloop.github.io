@@ -11,7 +11,7 @@ var T = {
     nav: { dash: 'Dashboard', product: 'Produk', agent: 'Detail Agent', upload: 'Upload Data', users: 'Kelola Akun', settings: 'Pengaturan' },
     welcome: 'Selamat datang kembali', signinTitle: 'Masuk ke Telemarketing', user: 'Username atau email', pass: 'Password',
     remember: 'Ingat saya di perangkat ini', forgot: 'Lupa password?', forgotMsg: 'Hubungi ADMIN Telemarketing untuk reset password.',
-    signin: 'Masuk', secure: 'Koneksi aman · sesi otomatis berakhir setelah 6 jam', help: 'Demo: username <b>admin</b> (atau supervisor / rani.p), password apa saja.',
+    signin: 'Masuk', secure: 'Koneksi aman · sesi otomatis berakhir setelah 6 jam', help: 'Demo: username <b>admin</b> (atau supervisor / rani.p), password boleh kosong.',
     showPass: 'Tampilkan password', logout: 'Keluar', light: 'Mode terang', dark: 'Mode gelap',
     presets: { today: 'Hari ini', yesterday: 'Kemarin', d7: '7 hari', week: 'Minggu ini', month: 'Bulan ini', custom: 'Custom' },
     from: 'Dari', to: 'Sampai', apply: 'Terapkan', compare: 'Bandingkan periode sebelumnya', allAgents: 'Semua agent', allProducts: 'Semua produk',
@@ -95,7 +95,7 @@ var T = {
     nav: { dash: 'Dashboard', product: 'Products', agent: 'Agent Detail', upload: 'Upload Data', users: 'Accounts', settings: 'Settings' },
     welcome: 'Welcome back', signinTitle: 'Sign in to Telemarketing', user: 'Username or email', pass: 'Password',
     remember: 'Remember me on this device', forgot: 'Forgot password?', forgotMsg: 'Contact the Telemarketing ADMIN to reset your password.',
-    signin: 'Sign in', secure: 'Secure connection · session ends automatically after 6 hours', help: 'Demo: username <b>admin</b> (or supervisor / rani.p), any password.',
+    signin: 'Sign in', secure: 'Secure connection · session ends automatically after 6 hours', help: 'Demo: username <b>admin</b> (or supervisor / rani.p), password can be empty.',
     showPass: 'Show password', logout: 'Sign out', light: 'Light mode', dark: 'Dark mode',
     presets: { today: 'Today', yesterday: 'Yesterday', d7: '7 days', week: 'This week', month: 'This month', custom: 'Custom' },
     from: 'From', to: 'To', apply: 'Apply', compare: 'Compare to previous period', allAgents: 'All agents', allProducts: 'All products',
@@ -631,8 +631,8 @@ function viewLogin() {
     '<div><div class="eb">Kuro Loop</div><h2>' + Lx.brandShort + '</h2></div></section>' +
     '<section class="right"><div class="row between"><div class="row muted" style="gap:8px;font-size:12px">' + ic('clock', 16) + '<b class="mono" style="color:var(--tx)" data-clock-time></b><span data-clock-date></span> · WIB</div><div class="row" style="gap:8px">' + langSeg() + themeSeg() + '</div></div>' +
     '<form id="loginForm" novalidate><div><div style="font-weight:600;color:var(--ac);margin-bottom:6px">' + Lx.welcome + '</div><h1>' + Lx.signinTitle + '</h1></div>' +
-    '<div class="field"><label for="lu">' + Lx.user + '</label><div class="inwrap">' + ic('user') + '<input id="lu" autocomplete="username" required></div></div>' +
-    '<div class="field"><label for="lp">' + Lx.pass + '</label><div class="inwrap">' + ic('lock') + '<input id="lp" type="password" autocomplete="current-password" required><button type="button" class="iconbtn" data-act="togglePass" aria-label="' + Lx.showPass + '">' + ic('eye') + '</button></div></div>' +
+    '<div class="field"><label for="lu">' + Lx.user + '</label><div class="inwrap">' + ic('user') + '<input id="lu" autocomplete="username" placeholder="admin"></div></div>' +
+    '<div class="field"><label for="lp">' + Lx.pass + '</label><div class="inwrap">' + ic('lock') + '<input id="lp" type="password" autocomplete="current-password"><button type="button" class="iconbtn" data-act="togglePass" aria-label="' + Lx.showPass + '">' + ic('eye') + '</button></div></div>' +
     '<div class="row between" style="font-size:13px"><label class="row" style="gap:8px"><input id="lr" type="checkbox" checked style="width:18px;height:18px;accent-color:var(--ac)">' + Lx.remember + '</label><a href="#" data-act="forgot" style="font-weight:600;text-decoration:none">' + Lx.forgot + '</a></div>' +
     '<div id="loginErr" class="err" role="alert"></div>' +
     '<button type="submit" class="big">' + Lx.signin + ic('arrow') + '</button>' +

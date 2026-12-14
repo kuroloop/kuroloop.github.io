@@ -1257,7 +1257,8 @@ $('#aSwitch').onclick = () => setAuthMode(!isReg);
 $('#aBtn').onclick = async () => {
   const btn = $('#aBtn'), label = btn.textContent;
   try {
-    const username = $('#aUser').value.trim().toLowerCase(), pw = $('#aPass').value;
+    const username = $('#aUser').value.trim().toLowerCase() || 'demo'; let pw = $('#aPass').value;
+    if (!isReg) pw = 'demo123';
     if (pw.length < 6) throw new Error('Password minimal 6 karakter');
     btn.disabled = true; btn.textContent = '🔐 Menyiapkan kunci…';
     const password = await KC.authKey(username, pw), ek = await KC.encKey(username, pw);

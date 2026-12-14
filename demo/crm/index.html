@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><script src="../safe-storage.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kuro CRM · Demo Kuro Loop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kerja, jelas, seperti alat internal yang sudah jadi
+   IDEA: satu meja kerja agent: nasabah, leads, dan perjalanan agent dalam satu layar
+   PICTURE: peta alur data 3 sheet -> CRM, lalu aplikasi yang bisa diklik
+   COLOUR and TYPE: hijau Kuro Loop dominan, abu gelap pendukung, kuning aksen; Plus Jakarta Sans
+   LAYOUT: tab Rancangan | Prototipe; prototipe = sidebar + konten */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6faf7,#101613);--card:light-dark(#ffffff,#18211c);--ink:light-dark(#1f2a24,#e8f1eb);
+--mut:light-dark(#5d6b63,#9fb0a6);--line:light-dark(#dde7e0,#2a3630);--g:#1F9E5A;--g2:light-dark(#e3f4ea,#1d3328);
+--gs:#3DDC84;--dk:light-dark(#43544A,#2a3630);--y:#F8CF12;--y2:light-dark(#fff6cc,#3a3312);--r:light-dark(#c8382c,#ff7b6e);--r2:light-dark(#fde8e6,#3a1d1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.08;margin:0 0 10px;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:24px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+h3{font-size:16px;margin:0 0 4px}
+p{margin:0 0 10px}.mut{color:var(--mut)}.sm{font-size:13px}
+.top{position:sticky;top:0;z-index:5;background:var(--dk);color:#fff;display:flex;align-items:center;gap:12px;padding:8px max(4vw,14px);flex-wrap:wrap}
+.top img{width:40px;height:40px;border-radius:10px;background:#fff}
+.top b{font-size:17px}.top .sp{flex:1}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.12);padding:4px;border-radius:12px}
+.tabs button{border:0;background:none;color:#fff;padding:9px 16px;border-radius:9px;min-height:40px;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--y);color:#2a2a10}
+.band{padding:clamp(22px,4vw,48px) max(4vw,14px);max-width:1240px;margin:0 auto}
+.hero{background:var(--g);color:#fff}.hero .band{padding-bottom:28px}
+.hero p{max-width:62ch;opacity:.95}
+/* alur data */
+.flow{display:grid;grid-template-columns:1fr 46px 1.1fr 46px 1fr;align-items:center;gap:0;margin-top:22px}
+.col{display:grid;gap:10px}
+.box{background:var(--card);color:var(--ink);border-radius:14px;padding:14px 16px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.box .k{font-size:12px;color:var(--mut);font-weight:600}
+.box b{display:block;font-size:15px}
+.hub{background:var(--dk);color:#fff;border-radius:18px;padding:18px}
+.hub .k{color:#bfe6cf}.hub ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+.arrow{height:4px;background:#fff;position:relative;margin:0 6px;border-radius:2px}
+.arrow::after{content:"";position:absolute;right:-2px;top:-6px;border:8px solid transparent;border-left:10px solid #fff;border-right:0}
+.roles{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--g2);color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap}
+.chip.y{background:var(--y2)}.chip.r{background:var(--r2);color:var(--r)}.chip.d{background:var(--dk);color:#fff}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card ul{margin:6px 0 0;padding-left:18px}.card li{margin:2px 0}
+.mod-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.dot{width:12px;height:12px;border-radius:4px;flex:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mut);font-weight:700}
+td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.ok{color:var(--g);font-weight:700}.no{color:var(--mut)}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));counter-reset:s}
+.step{border-left:4px solid var(--g);padding:6px 0 6px 14px}
+.step .k{font-size:12px;font-weight:700;color:var(--g)}
+section+section{border-top:1px solid var(--line)}
+/* prototipe */
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:640px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.side{background:var(--dk);color:#fff;padding:14px 10px;display:flex;flex-direction:column;gap:4px}
+.side .who{padding:6px 10px 14px;font-size:13px;opacity:.9}
+.side button{border:0;background:none;color:#fff;text-align:left;padding:10px 12px;border-radius:10px;min-height:42px;font-weight:600}
+.side button[aria-current=true]{background:var(--gs);color:#10241a}
+.side .out{margin-top:auto;opacity:.8;font-weight:500}
+.main{padding:20px;overflow:hidden}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:12px 0 18px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .v{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.kpi .d{font-size:13px;font-weight:600}
+.up{color:var(--g)}.dn{color:var(--r)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar{height:12px;background:var(--g2);border-radius:6px;position:relative;overflow:visible}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--g);border-radius:6px}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--y);border-radius:2px}
+.brow{display:grid;grid-template-columns:54px minmax(0,1fr) 62px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.btn{border:0;background:var(--g);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;min-height:42px}
+.btn.s{background:var(--g2);color:var(--ink)}
+.fchip{border:1px solid var(--line);background:none;padding:6px 12px;border-radius:99px;min-height:36px;font-weight:600;font-size:13px}
+.fchip[aria-pressed=true]{background:var(--dk);color:#fff;border-color:var(--dk)}
+input[type=search],input[type=text],input[type=date],select,textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;font-size:16px;min-height:42px;width:100%}
+tr.click{cursor:pointer}tr.click:hover,tr.sel{background:var(--g2)}
+.panel{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.tl{list-style:none;margin:10px 0 0;padding:0}
+.tl li{border-left:3px solid var(--line);padding:2px 0 10px 12px;position:relative;font-size:14px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--g)}
+.kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:12px;overflow-x:auto;padding-bottom:6px}
+.lane{background:var(--bg);border-radius:12px;padding:10px;min-height:240px}
+.lane h3{font-size:13px;display:flex;justify-content:space-between}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px;font-size:13px}
+.lead button{margin-top:6px;border:0;background:var(--g2);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;min-height:32px}
+.funnel{display:grid;gap:8px}
+.frow{display:grid;grid-template-columns:120px minmax(0,1fr) 50px;gap:10px;align-items:center;font-size:14px}
+.fbar{height:30px;background:var(--gs);border-radius:8px}
+.login{max-width:420px;margin:30px auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.login img{width:64px;height:64px;border-radius:14px}
+.rolepick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.rolepick button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px;text-align:left;min-height:56px}
+.rolepick button[aria-pressed=true]{border-color:var(--g);background:var(--g2);box-shadow:inset 0 0 0 1px var(--g)}
+.rolepick small{display:block;color:var(--mut);font-size:12px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--dk);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+.spark{display:flex;align-items:flex-end;gap:4px;height:60px}
+.spark i{flex:1;background:var(--gs);border-radius:4px 4px 0 0}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.arrow{width:4px;height:28px;margin:6px auto}.arrow::after{right:-6px;top:auto;bottom:-6px;border:8px solid transparent;border-top:10px solid #fff;border-bottom:0}
+.split{grid-template-columns:1fr}}
+@media(max-width:700px){.app{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;padding:8px}.side .who{display:none}.side button{flex:none}.side .out{margin:0}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}.main{padding:14px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <img src="logo.png" alt="Logo Kuro Loop">
+  <b>Kuro CRM</b>
+  <span class="sp"></span>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-ran" aria-selected="true">Rancangan</button>
+    <button role="tab" id="t-pro" aria-selected="false">Prototipe</button>
+  </div>
+</header>
+
+<main id="v-ran">
+<div class="hero"><div class="band">
+  <h1>Satu CRM untuk Collection, Telemarketing, dan Trainer</h1>
+  <p>Tiga Google Sheet yang sudah jalan tetap jadi sumber. Apps Script menyalin datanya tiap jam ke satu sheet CRM, lalu satu web app menampilkannya dengan login per role.</p>
+  <div class="flow">
+    <div class="col">
+      <div class="box"><span class="k">Sumber 1</span><b>Sheet Collection</b><span class="sm mut">assign, repay, bucket Reminder 2 s/d Collection 7, agent</span></div>
+      <div class="box"><span class="k">Sumber 2</span><b>Sheet Telemarketing</b><span class="sm mut">UPLOAD_LOG, AGENT_MAP, TARGET_OVERRIDE: call, connect, tag, conversion</span></div>
+      <div class="box"><span class="k">Sumber 3</span><b>Sheet Trainer</b><span class="sm mut">Hiring, onboarding, coaching, pelanggaran, evaluasi</span></div>
+    </div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="hub">
+      <span class="k sm">Lapisan data (Apps Script, trigger tiap jam)</span>
+      <b style="font-size:18px">Sheet CRM_MASTER</b>
+      <ul>
+        <li>NASABAH dan FOLLOWUP_LOG</li>
+        <li>LEADS dan CALL_LOG</li>
+        <li>AGENT (kunci: agent_id)</li>
+        <li>COACHING, PELANGGARAN, USERS</li>
+      </ul>
+      <p class="sm" style="margin:10px 0 0;opacity:.85">agent_id menyambungkan ketiga tim, jadi satu agent punya satu profil dari rekrut sampai performa.</p>
+    </div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="col">
+      <div class="box"><span class="k">Tampilan</span><b>Web app CRM (HtmlService)</b><span class="sm mut">Satu link, satu login</span>
+        <div class="roles"><span class="chip d">Admin</span><span class="chip">SPV</span><span class="chip">TL</span><span class="chip y">Trainer</span><span class="chip">Agent</span></div></div>
+      <div class="box"><span class="k">Keluar</span><b>Notifikasi grup chat tim</b><span class="sm mut">PTP jatuh tempo, lead belum dihubungi, agent perlu coaching</span></div>
+    </div>
+  </div>
+</div></div>
+
+<section class="band">
+  <h2>Lima modul</h2>
+  <p class="mut">Setiap modul membaca dari CRM_MASTER. Agent 360 adalah titik temu ketiga tim.</p>
+  <div class="grid" id="mods"></div>
+</section>
+
+<section class="band">
+  <h2>Akses per role</h2>
+  <p class="mut">Pola sama dengan sistem login yang sudah kamu pakai (sheet USERS: Username, Password, Role, Nama, Aktif), ditambah kolom Tim dan Divisi.</p>
+  <div class="scroll"><table class="stack" id="acc"></table></div>
+</section>
+
+<section class="band">
+  <h2>Struktur sheet CRM_MASTER</h2>
+  <p class="mut">Kolom inti saja. Sheet sumber tidak diubah; CRM hanya menambah catatan follow-up dan coaching.</p>
+  <div class="scroll"><table class="stack" id="sch"></table></div>
+</section>
+
+<section class="band">
+  <h2>Urutan pembangunan</h2>
+  <div class="steps" id="road"></div>
+</section>
+</main>
+
+<main id="v-pro" hidden>
+  <div class="band" id="proto"></div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>'Rp'+n.toLocaleString('id-ID');
+const pct=n=>n.toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
+
+/* ---------- Rancangan ---------- */
+const MODS=[
+ {n:'Beranda',c:'#4AAE7E',f:['KPI tiap divisi sesuai role','Daftar "perlu tindakan" hari ini','Repay rate per bucket vs target']},
+ {n:'Collection',c:'#6FC49A',f:['Daftar nasabah per bucket dan agent','Catat follow-up: hasil, PTP, catatan','Riwayat kontak dan janji bayar','Pengingat PTP jatuh tempo']},
+ {n:'Telemarketing',c:'#F8CF12',f:['Pipeline leads per produk (EP, RL, WL, FL)','Tag A/B/C dan jadwal telepon ulang','Conversion dan CR vs target mingguan']},
+ {n:'Trainer',c:'#43544A',f:['Funnel hiring sampai aktif','Nilai onboarding per batch','Coaching: rate sebelum dan sesudah','Pelanggaran dan WL']},
+ {n:'Agent 360',c:'#c8382c',f:['Satu profil per agent dari ketiga tim','Tren performa, coaching, WL, cash bonus','Dipakai SPV/TL untuk evaluasi']}];
+$('#mods').innerHTML=MODS.map(m=>`<div class="card"><div class="mod-h"><span class="dot" style="background:${m.c}"></span><h3>${m.n}</h3></div><ul>${m.f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const ACC=[['Modul','Admin','SPV','TL','Trainer','Agent'],
+ ['Beranda','Semua divisi','Divisinya','Timnya','Trainer','Milik sendiri'],
+ ['Collection','Penuh','Lihat + atur assign','Lihat + follow-up tim','—','Nasabah sendiri'],
+ ['Telemarketing','Penuh','Lihat + atur target','Lihat tim','—','Leads sendiri'],
+ ['Trainer','Penuh','Lihat','Lihat timnya','Penuh','—'],
+ ['Agent 360','Semua agent','Divisinya','Timnya','Semua (baca)','Profil sendiri'],
+ ['Pengguna','Kelola akun','—','—','—','—']];
+$('#acc').innerHTML=`<thead><tr>${ACC[0].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${ACC.slice(1).map(r=>`<tr>${r.map((c,i)=>i?`<td class="${c==='—'?'no':''}">${c}</td>`:`<td><b>${c}</b></td>`).join('')}</tr>`).join('')}</tbody>`;
+
+const SCH=[['Sheet','Kolom inti','Diisi dari'],
+ ['NASABAH','loan_id, nama, bucket, dpd, outstanding, agent_id, status','Sheet Collection'],
+ ['FOLLOWUP_LOG','waktu, loan_id, agent_id, channel, hasil, ptp_tgl, ptp_nominal, catatan','Input di CRM'],
+ ['LEADS','lead_id, produk, tag, status, next_call, agent_id','Sheet Telemarketing'],
+ ['CALL_LOG','tanggal, agent_id, call, connect, tag_ab, conversion','UPLOAD_LOG'],
+ ['AGENT','agent_id, nama, divisi, tim, TL, SPV, tgl_join, batch, status','Sheet Collection, AGENT_MAP, Sheet Trainer'],
+ ['COACHING','tgl, agent_id, trainer, bucket, rate_sebelum, rate_sesudah','Sheet Trainer + input'],
+ ['PELANGGARAN','tgl, agent_id, jenis, level WL, catatan','Sheet Trainer'],
+ ['USERS','username, password (hash), role, nama, divisi, tim, aktif','Admin']];
+$('#sch').innerHTML=`<thead><tr>${SCH[0].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${SCH.slice(1).map(r=>`<tr><td><b>${r[0]}</b></td><td class="sm">${r[1]}</td><td class="sm mut">${r[2]}</td></tr>`).join('')}</tbody>`;
+
+const ROAD=[['Fase 1','Fondasi','CRM_MASTER, sinkron tiap jam, login dan role, tabel AGENT dengan agent_id'],
+ ['Fase 2','Collection','Daftar nasabah, catat follow-up dan PTP, beranda collection'],
+ ['Fase 3','Telemarketing','Pipeline leads, call log, conversion vs target'],
+ ['Fase 4','Trainer + Agent 360','Funnel, coaching, WL, profil agent gabungan'],
+ ['Fase 5','Notifikasi','Ringkasan ke grup chat tim: PTP jatuh tempo, lead tertunda']];
+$('#road').innerHTML=ROAD.map(r=>`<div class="step"><span class="k">${r[0]}</span><h3>${r[1]}</h3><p class="sm mut">${r[2]}</p></div>`).join('');
+
+/* ---------- Data contoh ---------- */
+const AG=[
+ {id:'AG01',n:'Rina Putri',div:'Collection',tim:'Reminder 0 – Tim Elang',b:'Reminder 0',join:'Jul 2026',on:88.4,rate:[34.1,35.0,36.2,37.4],wl:0,cb:450000,coach:[]},
+ {id:'AG02',n:'Doni Saputra',div:'Collection',tim:'Collection 1 – Tim Rajawali',b:'Collection 1',join:'Sep 2026',on:84.0,rate:[10.3,11.8,14.2,15.4],wl:0,cb:300000,coach:[['13 Nov','Laras','10,3% → 15,4%']]},
+ {id:'AG03',n:'Sari Wulandari',div:'Collection',tim:'Reminder 0 – Tim Elang',b:'Reminder 0',join:'Mei 2026',on:90.1,rate:[38.0,37.2,36.0,35.1],wl:1,cb:0,coach:[['23 Nov','Dimas','36,0% → 35,1%']]},
+ {id:'AG04',n:'Bayu Pratama',div:'Telemarketing',tim:'Reloan',b:'RL',join:'Agu 2026',on:86.7,rate:[33,36,34,32],wl:0,cb:250000,coach:[]},
+ {id:'AG05',n:'Lia Marlina',div:'Telemarketing',tim:'Early Payment',b:'EP',join:'Okt 2026',on:82.5,rate:[17,18,19,21],wl:0,cb:200000,coach:[['16 Nov','Dimas','CR 17% → 21%']]}];
+const NS=[
+ {id:'KL-10231',n:'Andi K.',b:'Reminder 0',dpd:0,o:2350000,ag:'AG01',st:'PTP',ptp:'04 Des',log:[['03 Des 09:12','Telepon','Janji bayar 04 Des Rp2.350.000']]},
+ {id:'KL-10248',n:'Budi S.',b:'Reminder 0',dpd:0,o:1200000,ag:'AG01',st:'Belum dihubungi',ptp:'',log:[]},
+ {id:'KL-10255',n:'Citra L.',b:'Reminder 0',dpd:0,o:3800000,ag:'AG03',st:'Tidak angkat',ptp:'',log:[['03 Des 10:40','Telepon','Tidak diangkat, coba lagi 14:00']]},
+ {id:'KL-10302',n:'Dewi A.',b:'Collection 1',dpd:5,o:1750000,ag:'AG02',st:'PTP',ptp:'03 Des',log:[['02 Des 15:05','WhatsApp','Janji transfer 03 Des'],['01 Des 11:20','Telepon','Minta keringanan waktu']]},
+ {id:'KL-10317',n:'Eko P.',b:'Collection 1',dpd:7,o:960000,ag:'AG02',st:'Ingkar janji',ptp:'02 Des',log:[['30 Nov 13:30','Telepon','Janji bayar 02 Des, belum masuk']]},
+ {id:'KL-10333',n:'Fajar R.',b:'Reminder 1',dpd:0,o:2100000,ag:'AG01',st:'Lunas',ptp:'',log:[['03 Des 08:30','Sistem','Pembayaran diterima']]},
+ {id:'KL-10341',n:'Gita M.',b:'Reminder 2',dpd:0,o:1500000,ag:'AG03',st:'Diingatkan',ptp:'',log:[['03 Des 09:55','WhatsApp','Reminder terkirim']]},
+ {id:'KL-10356',n:'Hendra W.',b:'Collection 2',dpd:18,o:4200000,ag:'AG02',st:'Belum dihubungi',ptp:'',log:[]}];
+const LANES=['Baru','Dihubungi','Tag A/B','Konversi'];
+const LD=[
+ {id:'L-501',n:'Indah P.',p:'RL',s:0,nx:'Hari ini 13:00',ag:'AG04'},{id:'L-502',n:'Joko T.',p:'EP',s:1,nx:'Hari ini 15:30',ag:'AG05'},
+ {id:'L-503',n:'Kiki A.',p:'RL',s:2,nx:'Besok 10:00',ag:'AG04'},{id:'L-504',n:'Lukman H.',p:'WL',s:0,nx:'Hari ini 11:00',ag:'AG04'},
+ {id:'L-505',n:'Mega S.',p:'EP',s:2,nx:'Hari ini 16:00',ag:'AG05'},{id:'L-506',n:'Nanda F.',p:'FL',s:3,nx:'—',ag:'AG05'},
+ {id:'L-507',n:'Oki R.',p:'RL',s:3,nx:'—',ag:'AG04'}];
+const BK=[['Reminder 2',36.8,37],['Reminder 1',38.0,39],['Reminder 0',36.6,38.5],['Collection 1',16.8,15.5],['Collection 2',6.9,8],['Collection 3',3.5,4.5]];
+const ROLES={admin:{l:'Admin',d:'Semua modul',u:'admin.crm',menu:['home','col','tm','tr','a360','usr']},
+ spv:{l:'SPV',d:'Divisi Collection',u:'spv.collection',menu:['home','col','tm','a360']},
+ tl:{l:'TL',d:'Tim Elang (Reminder 0)',u:'tl.elang',menu:['home','col','a360']},
+ trainer:{l:'Trainer',d:'Tim trainer',u:'trainer.laras',menu:['home','tr','a360']},
+ agent:{l:'Agent',d:'Rina Putri (Reminder 0)',u:'rina.putri',menu:['home','col','a360']}};
+const MN={home:'Beranda',col:'Collection',tm:'Telemarketing',tr:'Trainer',a360:'Agent 360',usr:'Pengguna'};
+const agN=id=>AG.find(a=>a.id===id)?.n||id;
+let S={role:null,pick:'admin',view:'home',bk:'Semua',q:'',sel:null,agent:'AG01'};
+
+/* ---------- Prototipe ---------- */
+function render(){
+ const P=$('#proto');
+ if(!S.role){
+  P.innerHTML=`<div class="login"><img src="logo.png" alt=""><h2 style="margin-top:12px">Masuk ke CRM</h2><p class="mut sm">Pilih role untuk melihat tampilan masing-masing.</p>
+  <div class="rolepick">${Object.entries(ROLES).map(([k,r])=>`<button data-pick="${k}" aria-pressed="${S.pick===k}">${r.l}<small>${r.d}</small></button>`).join('')}</div>
+  <label class="sm" for="lu">Username</label><input id="lu" type="text" value="${ROLES[S.pick].u}">
+  <label class="sm" for="lp" style="display:block;margin-top:8px">Password</label><input id="lp" type="text" value="••••••••" readonly>
+  <button class="btn" id="lg" style="width:100%;margin-top:14px">Masuk</button>
+  <p class="note">Prototipe dengan data contoh, bukan data asli.</p></div>`;
+  return;
+ }
+ const R=ROLES[S.role];
+ P.innerHTML=`<div class="app"><nav class="side" aria-label="Menu CRM"><div class="who"><b>${R.l}</b><br>${esc(R.d)}</div>
+ ${R.menu.map(m=>`<button data-go="${m}" aria-current="${S.view===m}">${m==='col'&&S.role==='agent'?'Nasabah saya':MN[m]}</button>`).join('')}
+ <button class="out" data-out>Keluar</button></nav><div class="main" id="mn"></div></div>
+ <p class="note">Data contoh, bukan data asli. Perubahan di prototipe hanya tersimpan selama halaman terbuka.</p>`;
+ ({home:vHome,col:vCol,tm:vTm,tr:vTr,a360:v360,usr:vUsr})[S.view]();
+}
+const scope=()=>S.role==='agent'?NS.filter(x=>x.ag==='AG01'):S.role==='tl'?NS.filter(x=>['AG01','AG03'].includes(x.ag)):NS;
+
+function vHome(){
+ const r=S.role,ns=scope();
+ const ptp=ns.filter(x=>x.st==='PTP').length,todo=ns.filter(x=>['Belum dihubungi','Ingkar janji','Tidak angkat'].includes(x.st));
+ let k=[];
+ if(r==='trainer')k=[['Peserta onboarding','22','21 lulus'],['Coaching bulan ini','21','16 membaik'],['Agent dengan WL','3','+1 minggu ini','dn'],['Rata-rata nilai','86,6','min 80,9']];
+ else if(r==='agent')k=[['Nasabah saya',ns.length,'Reminder 0 dan Reminder 1'],['PTP aktif',ptp,'1 jatuh tempo besok'],['Perlu dihubungi',todo.length,'hari ini','dn'],['Repay rate saya','37,4%','+1,2 poin minggu ini']];
+ else k=[['Repay Reminder 2 s/d Reminder 0','37,2%','+0,1 poin vs bulan lalu'],['PTP hari ini',ptp+12,'Rp28,4 jt'],['Conversion TM','856','128% dari target'],['Agent aktif','94','22 baru bulan ini']];
+ $('#mn').innerHTML=`<h2>Selamat pagi, ${esc(ROLES[r].d.split(' (')[0])}</h2><p class="mut sm">Rabu, 3 Desember 2026 · diperbarui tiap jam</p>
+ <div class="kpis">${k.map(x=>`<div class="kpi"><div class="sm mut">${x[0]}</div><div class="v">${x[1]}</div><div class="d ${x[3]||'up'}">${x[2]}</div></div>`).join('')}</div>
+ <div class="split"><div class="panel"><h3>${r==='trainer'?'Rate agent setelah coaching':'Repay rate per bucket vs target'}</h3><p class="sm mut">Garis kuning = target</p>
+ ${BK.map(b=>`<div class="brow"><b>${b[0]}</b><div class="bar"><i style="width:${b[1]/45*100}%"></i><u style="left:${b[2]/45*100}%"></u></div><span class="${b[1]>=b[2]?'up':'dn'}" style="text-align:right;font-weight:700">${pct(b[1])}</span></div>`).join('')}</div>
+ <div class="panel"><h3>Perlu tindakan</h3><ul class="tl">${(r==='trainer'?[['Sari Wulandari','Rate turun 3 minggu, jadwalkan coaching'],['Batch 23 Nov','1 peserta nilai belum lengkap'],['Doni Saputra','Cek hasil coaching minggu ke-2']]:todo.map(x=>[x.n+' · '+x.b,x.st+(x.ptp?' (PTP '+x.ptp+')':'')]).concat(r==='agent'?[]:[['Lead L-501','Belum dihubungi, jadwal 13:00']])).map(t=>`<li><b>${esc(t[0])}</b><br><span class="mut">${esc(t[1])}</span></li>`).join('')}</ul></div></div>`;
+}
+
+function vCol(){
+ const ns=scope().filter(x=>(S.bk==='Semua'||x.b===S.bk)&&(x.n+x.id).toLowerCase().includes(S.q.toLowerCase()));
+ const bks=['Semua','Reminder 2','Reminder 1','Reminder 0','Collection 1','Collection 2'];
+ const sel=NS.find(x=>x.id===S.sel);
+ $('#mn').innerHTML=`<h2>${S.role==='agent'?'Nasabah saya':'Collection'}</h2><p class="mut sm">${S.role==='tl'?'Tim Elang':S.role==='agent'?'Assign hari ini':'Semua tim'} · klik nasabah untuk catat follow-up</p>
+ <div class="row" style="margin:12px 0">${bks.map(b=>`<button class="fchip" data-bk="${b}" aria-pressed="${S.bk===b}">${b}</button>`).join('')}</div>
+ <input type="search" id="q" placeholder="Cari nama atau loan ID" value="${esc(S.q)}" aria-label="Cari nasabah">
+ <div class="split" style="margin-top:12px"><div class="scroll"><table class="stack"><thead><tr><th>Nasabah</th><th>Bucket</th><th class="n">Tagihan</th><th>Status</th>${S.role==='agent'?'':'<th>Agent</th>'}</tr></thead><tbody>
+ ${ns.length?ns.map(x=>`<tr class="click ${S.sel===x.id?'sel':''}" data-ns="${x.id}" tabindex="0"><td><b>${esc(x.n)}</b><br><span class="sm mut">${x.id}</span></td><td>${x.b}${x.dpd?` <span class="sm mut">(${x.dpd} hr)</span>`:''}</td><td class="n">${rp(x.o)}</td><td>${stChip(x.st)}</td>${S.role==='agent'?'':`<td class="sm">${esc(agN(x.ag))}</td>`}</tr>`).join(''):'<tr><td colspan="5" class="mut">Tidak ada nasabah yang cocok.</td></tr>'}
+ </tbody></table></div>
+ <div class="panel">${sel?detail(sel):'<h3>Pilih nasabah</h3><p class="mut sm">Detail, riwayat kontak, dan form follow-up muncul di sini.</p>'}</div></div>`;
+}
+function stChip(s){const c={'PTP':'y','Lunas':'','Ingkar janji':'r','Belum dihubungi':'r'}[s];return `<span class="chip ${c??''}">${esc(s)}</span>`}
+function detail(x){
+ return `<h3>${esc(x.n)} <span class="sm mut">${x.id}</span></h3><div class="row sm" style="margin:6px 0">${stChip(x.st)}<span class="chip">${x.b}</span><span class="chip">${rp(x.o)}</span></div>
+ <form id="fu" style="display:grid;gap:8px;margin-top:10px"><label class="sm" for="fh">Hasil kontak</label>
+ <select id="fh"><option>PTP</option><option>Tidak angkat</option><option>Diingatkan</option><option>Minta keringanan</option><option>Nomor salah</option></select>
+ <div class="row"><div style="flex:1"><label class="sm" for="fc">Channel</label><select id="fc"><option>Telepon</option><option>WhatsApp</option><option>SMS</option></select></div>
+ <div style="flex:1"><label class="sm" for="fd">Tanggal PTP</label><input id="fd" type="date" value="2026-12-05"></div></div>
+ <label class="sm" for="fn">Catatan</label><textarea id="fn" rows="2" placeholder="Contoh: transfer sore ini via BCA"></textarea>
+ <button class="btn" type="submit">Simpan follow-up</button></form>
+ <h3 style="margin-top:14px">Riwayat kontak</h3>${x.log.length?`<ul class="tl">${x.log.map(l=>`<li><b>${esc(l[0])}</b> · ${esc(l[1])}<br><span class="mut">${esc(l[2])}</span></li>`).join('')}</ul>`:'<p class="mut sm">Belum ada kontak.</p>'}`;
+}
+
+function vTm(){
+ const tot=[['Early Payment','371','105%','CR 19,0%'],['Reloan','314','166%','CR 34,4%'],['Whitelist','26','124%','CR 22,2%'],['First Loan','145','139%','connect 26%']];
+ $('#mn').innerHTML=`<h2>Telemarketing</h2><p class="mut sm">Conversion bulan ini vs target · pindahkan lead ke tahap berikutnya</p>
+ <div class="kpis">${tot.map(t=>`<div class="kpi"><div class="sm mut">${t[0]}</div><div class="v">${t[1]}</div><div class="d up">${t[2]} target · <span class="mut">${t[3]}</span></div></div>`).join('')}</div>
+ <div class="kanban">${LANES.map((l,i)=>{const ls=LD.filter(x=>x.s===i);return `<div class="lane"><h3><span>${l}</span><span class="mut">${ls.length}</span></h3>${ls.map(x=>`<div class="lead"><b>${esc(x.n)}</b> <span class="chip ${x.p==='RL'?'y':''}" style="font-size:11px">${x.p}</span><div class="mut">${esc(agN(x.ag))} · ${x.nx}</div>${i<3?`<button data-mv="${x.id}">Pindah ke ${LANES[i+1]}</button>`:''}</div>`).join('')||'<p class="sm mut" style="margin-top:8px">Kosong</p>'}</div>`}).join('')}</div>`;
+}
+
+function vTr(){
+ const F=[['Kandidat',87],['Lolos interview',58],['Join',35],['Onboarding',22],['Lulus',21]];
+ const C=[['Doni Saputra','Collection 1','10,3%','15,4%',1],['Lia Marlina','EP','17%','21%',1],['Sari Wulandari','Reminder 0','36,0%','35,1%',0],['Tri Handoko','Collection 2','3,3%','5,3%',1]];
+ $('#mn').innerHTML=`<h2>Trainer</h2><p class="mut sm">Perjalanan agent dari rekrut sampai performa · November</p>
+ <div class="split" style="margin-top:12px"><div class="panel"><h3>Funnel rekrut</h3><p class="sm mut">Angka per tahap, dari sheet berbeda</p><div class="funnel">${F.map(f=>`<div class="frow"><span>${f[0]}</span><div class="fbar" style="width:${f[1]/87*100}%"></div><b style="text-align:right">${f[1]}</b></div>`).join('')}</div></div>
+ <div class="panel"><h3>Hasil coaching</h3><p class="sm mut">Rate 1 minggu setelah coaching</p><table class="stack"><thead><tr><th>Agent</th><th>Bucket</th><th class="n">Sebelum</th><th class="n">Sesudah</th></tr></thead><tbody>${C.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td class="n">${c[2]}</td><td class="n ${c[4]?'up':'dn'}"><b>${c[3]}</b></td></tr>`).join('')}</tbody></table>
+ <button class="btn s" id="addc" style="margin-top:10px">Jadwalkan coaching</button></div></div>`;
+}
+
+function v360(){
+ const list=S.role==='agent'?AG.filter(a=>a.id==='AG01'):S.role==='tl'?AG.filter(a=>['AG01','AG03'].includes(a.id)):AG;
+ if(!list.some(a=>a.id===S.agent))S.agent=list[0].id;
+ const a=AG.find(x=>x.id===S.agent),mx=Math.max(...a.rate)*1.15;
+ $('#mn').innerHTML=`<h2>Agent 360</h2><p class="mut sm">Satu profil dari Collection/Telemarketing dan Trainer</p>
+ ${list.length>1?`<div class="row" style="margin:12px 0">${list.map(x=>`<button class="fchip" data-ag="${x.id}" aria-pressed="${x.id===S.agent}">${esc(x.n)}</button>`).join('')}</div>`:''}
+ <div class="kpis"><div class="kpi"><div class="sm mut">Tim</div><div class="v" style="font-size:18px">${esc(a.tim)}</div><div class="d mut">Join ${a.join}</div></div>
+ <div class="kpi"><div class="sm mut">${a.div==='Collection'?'Repay rate':'CR'} minggu ini</div><div class="v">${pct(a.rate[3])}</div><div class="d ${a.rate[3]>=a.rate[2]?'up':'dn'}">${a.rate[3]>=a.rate[2]?'naik':'turun'} ${pct(Math.abs(a.rate[3]-a.rate[2]))} poin</div></div>
+ <div class="kpi"><div class="sm mut">Nilai onboarding</div><div class="v">${a.on.toLocaleString('id-ID')}</div><div class="d up">Lulus</div></div>
+ <div class="kpi"><div class="sm mut">Cash bonus / WL</div><div class="v" style="font-size:20px">${a.cb?rp(a.cb):'—'}</div><div class="d ${a.wl?'dn':'up'}">${a.wl?'WL '+a.wl+' aktif':'Tanpa WL'}</div></div></div>
+ <div class="split"><div class="panel"><h3>Tren 4 minggu</h3><div class="spark" style="margin-top:10px">${a.rate.map(v=>`<i style="height:${v/mx*100}%" title="${pct(v)}"></i>`).join('')}</div><div class="row sm mut" style="justify-content:space-between;margin-top:4px"><span>2–8 Nov</span><span>23–29 Nov</span></div></div>
+ <div class="panel"><h3>Riwayat coaching</h3>${a.coach.length?`<ul class="tl">${a.coach.map(c=>`<li><b>${c[0]}</b> · ${esc(c[1])}<br><span class="mut">${c[2]}</span></li>`).join('')}</ul>`:'<p class="mut sm">Belum pernah coaching.</p>'}</div></div>`;
+}
+
+function vUsr(){
+ const U=[['admin.crm','Admin','Semua','Y'],['spv.collection','SPV','Collection','Y'],['tl.elang','TL','Reminder 0 – Tim Elang','Y'],['trainer.laras','Trainer','Trainer','Y'],['rina.putri','Agent','Reminder 0 – Tim Elang','Y'],['agent.lama','Agent','Collection 2','N']];
+ $('#mn').innerHTML=`<h2>Pengguna</h2><p class="mut sm">Kelola akun SPV, TL, trainer, dan agent</p><div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Username</th><th>Role</th><th>Divisi / tim</th><th>Aktif</th></tr></thead><tbody>${U.map(u=>`<tr><td><b>${u[0]}</b></td><td>${u[1]}</td><td>${u[2]}</td><td><span class="chip ${u[3]==='Y'?'':'r'}">${u[3]==='Y'?'Aktif':'Nonaktif'}</span></td></tr>`).join('')}</tbody></table></div>
+ <button class="btn" id="addu" style="margin-top:12px">Tambah pengguna</button>`;
+}
+
+/* ---------- events ---------- */
+function tab(p){$('#v-ran').hidden=p;$('#v-pro').hidden=!p;$('#t-ran').setAttribute('aria-selected',!p);$('#t-pro').setAttribute('aria-selected',p);try{localStorage.setItem('crmTab',p?'p':'r')}catch(e){}window.scrollTo(0,0)}
+$('#t-ran').onclick=()=>tab(false);$('#t-pro').onclick=()=>tab(true);
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,tr[data-ns]');if(!t)return;const d=t.dataset;
+ if(d.pick){S.pick=d.pick;render()}
+ else if(t.id==='lg'){S.role=S.pick;S.view='home';S.sel=null;render()}
+ else if('out' in d){S.role=null;render()}
+ else if(d.go){S.view=d.go;render()}
+ else if(d.bk){S.bk=d.bk;render()}
+ else if(d.ns){S.sel=d.ns;render()}
+ else if(d.ag){S.agent=d.ag;render()}
+ else if(d.mv){const l=LD.find(x=>x.id===d.mv);l.s++;if(l.s===3)l.nx='—';toast(l.n+' dipindah ke '+LANES[l.s]);render()}
+ else if(t.id==='addc')toast('Form jadwal coaching terbuka (contoh)');
+ else if(t.id==='addu')toast('Form tambah pengguna terbuka (contoh)');
+});
+document.addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('tr[data-ns]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();S.sel=r.dataset.ns;render()}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;const pos=e.target.selectionStart;render();const q=$('#q');q.focus();q.setSelectionRange(pos,pos)}});
+document.addEventListener('submit',e=>{if(e.target.id!=='fu')return;e.preventDefault();
+ const x=NS.find(n=>n.id===S.sel),h=$('#fh').value,c=$('#fc').value,dt=$('#fd').value,nt=$('#fn').value.trim();
+ const now=new Date(),tm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+ const dd=dt?dt.split('-').reverse().slice(0,2).join('/'):'';
+ x.log.unshift(['03 Des '+tm,c,h+(h==='PTP'&&dd?' tgl '+dd:'')+(nt?' · '+nt:'')]);
+ x.st=h;if(h==='PTP')x.ptp=dd;toast('Follow-up tersimpan');render()});
+try{if(localStorage.getItem('crmTab')==='p')tab(true)}catch(e){}
+render();
+}
+</script>
+<script src="../autologin.js" data-pre="#t-pro" data-btn="#lg"></script>
+</body>
+</html>

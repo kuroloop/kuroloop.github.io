@@ -120,7 +120,7 @@ function home() {
   <section class="bd alt" id="animasi"><div class="wrap">
     <div class="sh rv"><div><span class="kick">${t(T.animKick)}</span><h2>${t(T.animTitle)}</h2></div><div class="vnav"><button type="button" id="vp" aria-label="${L('Sebelumnya', 'Previous')}">←</button><button type="button" id="vn" aria-label="${L('Berikutnya', 'Next')}">→</button></div></div>
     <p class="sub rv" style="margin:-20px 0 26px">${t(T.animSub)}</p>
-    <div class="vrow" id="vrow">${K.videos.map((v, i) => `<div class="vcard rv" style="--d:${i * .06}s">
+    <div class="vrow" id="vrow">${K.videos.map((v, i) => `<div class="vcard rv${v.wide ? ' wide' : ''}" style="--d:${i * .06}s">
       <div class="ph vid"><div class="scr"><video src="${v.src}" poster="${v.poster}" muted playsinline loop preload="metadata" aria-label="${esc(t(v.t))}"></video></div>
       <button type="button" class="vbtn play" aria-label="${t(T.play)}">${IC.play}</button>${v.mute ? `<span class="vmute">${IC.snd0}${t(T.noSound)}</span>` : `<button type="button" class="vbtn snd" aria-label="${t(T.sound)}" aria-pressed="false">${IC.snd0}</button>`}<span class="vprog"><i></i></span></div>
       <h4>${t(v.t)}</h4><p>${t(v.d)}</p><div class="meta"><span>${t(v.k)}</span><span>${v.len}</span>${v.wip ? `<span>${L('Sedang dikerjakan', 'Work in progress')}</span>` : ''}</div></div>`).join('')}</div>

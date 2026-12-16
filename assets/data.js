@@ -32,7 +32,7 @@ T: {
   stats: [
     {n:10,s:'',l:{id:'tahap tagihan dipantau, dari Reminder 2 sampai Collection 7',en:'billing stages tracked, from Reminder 2 to Collection 7'}},
     {n:13,s:'',l:{id:'laporan per jam setiap hari kerja, 09.00 sampai 21.00',en:'hourly reports every working day, 09:00 to 21:00'}},
-    {n:5,s:'',l:{id:'video animasi, dari edukasi sampai cerita pendek',en:'animated videos, from explainers to short stories'}},
+    {n:6,s:'',l:{id:'video animasi, dari edukasi sampai cerita pendek',en:'animated videos, from explainers to short stories'}},
     {n:2,s:'–21',l:{id:'hari kerja untuk satu project, tergantung paket',en:'working days per project, depending on the package'}}
   ],
   aboutKick: {id:'Tentang saya',en:'About me'},
@@ -57,7 +57,7 @@ T: {
   openTour: {id:'Lihat semua halaman',en:'See every page'},
   animKick: {id:'Animasi',en:'Animation'},
   animTitle: {id:'Video animasi buatan saya',en:'Animated videos I made'},
-  animSub: {id:'Lima video 9:16 untuk Reels dan Shorts: dua cerita pendek bersuara yang sedang saya kerjakan dan tiga video edukasi 45 detik yang dibuat tanpa suara. Ketuk ikon speaker untuk mendengar cerita pendeknya.',en:'Five 9:16 videos for Reels and Shorts: two short stories with sound that I am working on and three 45-second explainers made without sound. Tap the speaker icon to hear the stories.'},
+  animSub: {id:'Enam video animasi: satu komedi pendek bersuara, dua cerita pendek bersuara yang sedang saya kerjakan, dan tiga video edukasi 45 detik tanpa suara untuk Reels dan Shorts. Ketuk ikon speaker untuk mendengar suaranya.',en:'Six animated videos: one short comedy with sound, two short stories with sound that I am working on, and three 45-second explainers without sound for Reels and Shorts. Tap the speaker icon to hear the sound.'},
   priceKick: {id:'Harga',en:'Pricing'},
   priceTitle: {id:'Paket jasa dengan harga perkenalan',en:'Service packages at launch prices'},
   priceSub: {id:'Lama pengerjaan dihitung dalam hari kerja sejak DP dan data lengkap diterima. Estimasi akhir saya kirim setelah kita ngobrol soal kebutuhanmu.',en:'Turnaround is counted in working days from the down payment and complete data. I send a final estimate after we talk about what you need.'},
@@ -123,6 +123,7 @@ T: {
 },
 
 videos: [
+  {src:'assets/video/abang-push-rank.mp4',poster:'assets/video/abang-push-rank.jpg',wide:1,len:'0:30',k:{id:'Komedi pendek',en:'Short comedy'},t:{id:'Abang Lagi Push Rank',en:'Big Brother Is Ranking Up'},d:{id:'Abang serius mengejar rank, adik ikut main dan malah menang.',en:'Big brother is chasing his rank; little sister joins in and wins.'}},
   {src:'assets/video/kiriman-uang.mp4',poster:'assets/video/kiriman-uang.jpg',len:'2:52',k:{id:'Cerita pendek',en:'Short story'},t:{id:'Kiriman Uang',en:'The Money Transfer'},d:{id:'Raka pulang diam-diam, membawa kabar yang belum diketahui ibunya.',en:"Raka comes home quietly, carrying news his mother doesn't know yet."},wip:1},
   {src:'assets/video/dua-puluh-tiga-kali.mp4',poster:'assets/video/dua-puluh-tiga-kali.jpg',len:'2:42',k:{id:'Cerita pendek',en:'Short story'},t:{id:'Dua Puluh Tiga Kali',en:'Twenty-Three Times'},d:{id:'Seorang anak dan ayahnya yang terus menanyakan hal yang sama.',en:'A son and his father, who keeps asking the same question.'},wip:1},
   {src:'assets/video/qris.mp4',mute:1,poster:'assets/video/qris.jpg',len:'0:45',k:{id:'Edukasi',en:'Explainer'},t:{id:'Cara Kerja QRIS',en:'How QRIS Works'},d:{id:'Scan kotak-kotak, kok uangnya pindah?',en:'You scan a square and the money moves. How?'}},

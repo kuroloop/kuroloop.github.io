@@ -316,7 +316,7 @@ section.bd.alt { background: var(--bg2); }
 .vcard .ph { position: relative; cursor: pointer; }
 .vcard .ph .scr { aspect-ratio: 9/16; }
 .vcard.wide { flex: 0 0 min(460px, 86vw); }
-.vcard.wide .ph .scr { aspect-ratio: 800/448; }
+.vcard.wide .ph .scr { aspect-ratio: 16/9; }
 .vcard.wide .ph .scr::before { top: 50%; left: 7px; transform: translateY(-50%); width: 18px; height: 34%; }
 .vcard h4 { font-size: 17px; margin: 14px 4px 2px; }
 .vcard p { color: var(--soft); font-size: 14px; margin: 0 4px; }
